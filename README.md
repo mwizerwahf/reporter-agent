@@ -42,8 +42,7 @@ curl -X POST http://localhost:8777/auth/register \
 ```
 
 ```bash
-# for CMD
-curl -X POST http://localhost:8777/auth/register -H "Content-Type: application/json" -d "{\"username\":\"mwizerwa\",\"password\":\"12345\",\"full_name\":\"MWIZERWA Honore Frank\",\"department\":\"Information Technology\",\"position\":\"IT Officer\",\"supervisor_name\":\"MUTAGOMA Samuel\",\"phone\":\"+250 791 869 070\",\"work_location\":\"Office\",\"notion_token\":\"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\",\"notion_db_id\":\"318f0f1cf93580408cd1d5ba4ed7348b\",\"gmail_sender\":\"gethelpanswer@gmail.com\",\"gmail_password\":\"ycwa uiwk hesz cqgp\",\"leader_email\":\"mhonorefrank@gmail.com\"}"
+
 ```
 
 ### 4. Login
