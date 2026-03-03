@@ -4,9 +4,12 @@ Secret key is stored in .env (JWT_SECRET).
 """
 
 import os
+import hashlib
+import hmac
+import bcrypt as _bcrypt
 from datetime import datetime, timedelta, timezone
 from jose import JWTError, jwt
-from passlib.context import CryptContext
+# from passlib.context import CryptContext
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
@@ -21,16 +24,19 @@ SECRET_KEY = os.getenv("JWT_SECRET", "change-this-secret-in-production")
 ALGORITHM  = "HS256"
 TOKEN_EXPIRE_HOURS = 24
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
 
 def hash_password(password: str) -> str:
-    return pwd_context.hash(password)
+    pwd_bytes = hashlib.sha256(password.encode()).hexdigest().encode()
+    return _bcrypt.hashpw(pwd_bytes, _bcrypt.gensalt()).decode()
 
 
 def verify_password(plain: str, hashed: str) -> bool:
-    return pwd_context.verify(plain, hashed)
+    pwd_bytes = hashlib.sha256(plain.encode()).hexdigest().encode()
+    return _bcrypt.checkpw(pwd_bytes, hashed.encode())
 
 
 def create_token(username: str) -> str:
