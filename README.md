@@ -41,10 +41,6 @@ curl -X POST http://localhost:8777/auth/register \
   }'
 ```
 
-```bash
-
-```
-
 ### 4. Login
 
 ```bash
